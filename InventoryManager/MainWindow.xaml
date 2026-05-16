@@ -1,12 +1,119 @@
 ﻿<Window x:Class="InventoryManager.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:InventoryManager"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Учёт товаров" Height="700" Width="1000">
+    <Window.Resources>
+        <local:MovementTypeToColorConverter x:Key="MoveTypeToColorConverter"/>
+    </Window.Resources>
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Категории" FontWeight="Bold" Margin="4"/>
+            <ListBox Grid.Row="1"
+                     ItemsSource="{Binding Categories}"
+                     SelectedItem="{Binding SelectedCategory}"
+                     DisplayMemberPath="Name"/>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal"
+                        HorizontalAlignment="Center" Margin="5">
+                <Button Content="+" Command="{Binding AddCategoryCmd}"
+                        Width="30" Margin="2"/>
+                <Button Content="✖" Command="{Binding DeleteCategoryCmd}"
+                        Width="30" Margin="2"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Column="1" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="Товары" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="4,0"/>
+                    <Button Content="Добавить" Command="{Binding AddProductCmd}"
+                            Margin="4,0"/>
+                </StackPanel>
+                <ListView Grid.Row="1"
+                          ItemsSource="{Binding Products}"
+                          SelectedItem="{Binding SelectedProduct}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="SKU"
+                                            DisplayMemberBinding="{Binding SKU}"
+                                            Width="80"/>
+                            <GridViewColumn Header="Название"
+                                            DisplayMemberBinding="{Binding Name}"
+                                            Width="180"/>
+                            <GridViewColumn Header="Остаток"
+                                            DisplayMemberBinding="{Binding Quantity}"
+                                            Width="60"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+
+            <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1"
+                    Padding="5" Margin="0,5">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Приход" Command="{Binding AddIncomeCmd}"
+                            Width="80" Margin="4"/>
+                    <Button Content="Расход" Command="{Binding AddOutcomeCmd}"
+                            Width="80" Margin="4"/>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="История движений"
+                           FontWeight="Bold" Margin="4,0,0,4"/>
+                <ListView Grid.Row="1" ItemsSource="{Binding Movements}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Тип" Width="60">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Type}"
+                                                   Foreground="{Binding Type,
+                                                   Converter={StaticResource MoveTypeToColorConverter}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Кол-во"
+                                            DisplayMemberBinding="{Binding Quantity}"
+                                            Width="60"/>
+                            <GridViewColumn Header="Дата"
+                                            DisplayMemberBinding="{Binding Date,
+                                            StringFormat='dd.MM.yyyy HH:mm'}"
+                                            Width="120"/>
+                            <GridViewColumn Header="Комментарий"
+                                            DisplayMemberBinding="{Binding Comment}"
+                                            Width="Auto"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>

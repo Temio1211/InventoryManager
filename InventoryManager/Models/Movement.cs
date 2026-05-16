@@ -1,4 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace InventoryManager.Models
 {
@@ -11,7 +15,7 @@ namespace InventoryManager.Models
         public Product Product { get; set; }
         public MovementType Type { get; set; }
         public int Quantity { get; set; }
-        public DateTime Date { get; set; } = DateTime.Now;
+        public DateTime Date { get; set; }
         public string Comment { get; set; }
     }
 }

@@ -1,4 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using InventoryManager.Models;
 using System.IO;
 
@@ -14,12 +19,13 @@ namespace InventoryManager.Data
 
         public AppDbContext()
         {
-            _dbPath = Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "inventory.db");
+            _dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "inventory.db");
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite($"Data Source={_dbPath}");
+            string connectionString = "Data Source=" + _dbPath;
+            optionsBuilder.UseSqlite(connectionString);
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
